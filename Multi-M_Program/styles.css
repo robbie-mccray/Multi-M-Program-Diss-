@@ -1,0 +1,93 @@
+/* styles.css */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f5f5f5;
+}
+
+header {
+    background-color: #0073e6;
+    color: #fff;
+    width: 100%;
+    padding: 1em;
+    text-align: center;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 800px;
+    width: 100%;
+    padding: 1em;
+}
+
+section {
+    background-color: #fff;
+    padding: 1em;
+    margin: 1em 0;
+    border-radius: 8px;
+    width: 100%;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.condition-input {
+    display: flex;
+    align-items: center;
+}
+
+.condition-input select, .condition-input button {
+    padding: 0.5em;
+    margin-right: 0.5em;
+}
+
+button {
+    border: none;
+    border-radius: 4px;
+    background-color: #0073e6;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #005bb5;
+}
+
+#selected-conditions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;  /* Adds space between each condition */
+    margin-top: 1em;
+}
+
+.condition-tag {
+    padding: 0.3em 0.8em;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;  /* Aligns content vertically */
+    gap: 4px;  /* Space between text and "X" */
+    cursor: pointer;
+}
+
+.condition-tag span {
+    color: red;  /* Make the "X" red */
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;  /* Ensure line height doesn't shift alignment */
+}
+
+.alert {
+    color: red;
+    font-weight: bold;
+}
