@@ -50,16 +50,36 @@ h2 {
     margin-right: 0.5em;
 }
 
-button {
+/* BUTTON STUFF */
+.button {
+    padding: 0.5em 1.5em;
     border: none;
-    border-radius: 4px;
-    background-color: #0073e6;
-    color: #fff;
+    border-radius: 20px;
     cursor: pointer;
+    text-align: center;
+    font-size: 1em;
+    transition: background-color 0.3s ease
 }
 
-button:hover {
-    background-color: #005bb5;
+/* Add Condition Button */
+#add-condition {
+    background-color: #0073e6;
+    color: #fff;
+}
+
+#add-condition:hover {
+    background-color: #005bb5; /* Darker blue on hover */
+}
+
+/* Apply Button */
+#apply-button {
+    background-color: #0073e6;
+    color: #fff;
+    margin-top: 1em;
+}
+
+#apply-button:hover {
+    background-color: #005bb5; 
 }
 
 #selected-conditions {
