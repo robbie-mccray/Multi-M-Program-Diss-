@@ -2,7 +2,6 @@
 # Creator: Robbie McCray
 
 from flask import Blueprint, jsonify, request
-from flask_cors import CORS
 
 # Create a Blueprint for the API routes
 api_bp = Blueprint('api', __name__)
