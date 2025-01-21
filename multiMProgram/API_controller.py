@@ -1,10 +1,6 @@
 # Filename: API_controller.py
 # Creator: Robbie McCray
-
-from flask import Blueprint, jsonify, request
-
-# Create a Blueprint for the API routes
-api_bp = Blueprint('api', __name__)
+from multiMProgram import api_bp
 
 @api_bp.route('/get_illnesses', methods=['GET'])
 def get_illnesses():

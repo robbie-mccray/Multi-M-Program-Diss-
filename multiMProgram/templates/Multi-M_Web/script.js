@@ -61,8 +61,8 @@ document.addEventListener("DOMContentLoaded", () => {
             treatmentOutput.innerHTML = `<p>Possible treatments for: ${selectedConditions.join(", ")}</p>`;
             
             // Display a simulated alert if there are conflicts
-            if (selectedConditions.includes("Diabetes") && selectedConditions.includes("Hypertension")) {
-                alertOutput.innerHTML = "<p class='alert'>Warning: Drug conflict between Diabetes and Hypertension treatments!</p>";
+            if (selectedConditions.includes("Diabetes") && selectedConditions.includes("Asthma")) {
+                alertOutput.innerHTML = "<p class='alert'>Warning: Drug conflict between Diabetes and Asthma treatments!</p>";
             }
         }, 1000);  // Simulate network delay
     };
