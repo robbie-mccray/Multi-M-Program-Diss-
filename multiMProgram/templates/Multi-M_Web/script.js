@@ -9,6 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const treatmentOutput = document.getElementById("treatment-output");
     const alertOutput = document.getElementById("alert-output");
 
+    const BASE_URL = "http://127.0.0.1:5000";
+
     let selectedConditions = [];
 
     // Function to add a condition
@@ -56,26 +58,20 @@ document.addEventListener("DOMContentLoaded", () => {
         treatmentOutput.innerHTML = "<p>Loading suggestions...</p>";
         alertOutput.innerHTML = "";
 
-        /*
-        // Simulates fetching data from the backend (old)
-        setTimeout(() => {
-            treatmentOutput.innerHTML = `<p>Possible treatments for: ${selectedConditions.join(", ")}</p>`;
-            
-            // Display a simulated alert if there are conflicts
-            if (selectedConditions.includes("Diabetes") && selectedConditions.includes("Asthma")) {
-                alertOutput.innerHTML = "<p class='alert'>Warning: Drug conflict between Diabetes and Asthma treatments!</p>";
-            }
-        }, 1000);  // Simulate network delay
-        */
-
-        fetch('/suggest_treatment', {
+        fetch('${BASE_URL}/suggest_treatment', {  // ✅ Make sure this matches backend route
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ conditions: selectedConditions })
+            body: JSON.stringify({ conditions: selectedConditions }) // Send conditions to backend
         })
-        .then(response => response.json())
+        .then(response => {
+            // Check if the response is valid
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            return response.json(); // Parse JSON response
+        })
         .then(data => {
             if (data.error) {
                 treatmentOutput.innerHTML = `<p>Error: ${data.error}</p>`;
@@ -85,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     .map(([condition, treatment]) => `<li>${condition}: ${treatment}</li>`)
                     .join('');
                 treatmentOutput.innerHTML = `<ul>${treatmentEntries}</ul>`;
-    
+
                 // Display alerts
                 if (data.alerts && data.alerts.length > 0) {
                     const alertEntries = data.alerts.map(alert => `<p class="alert">${alert}</p>`).join('');
@@ -98,6 +94,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     };
 
-    // Event listener for apply button
+    // ✅ Move this after defining applyConditions
     applyButton.addEventListener("click", applyConditions);
 });

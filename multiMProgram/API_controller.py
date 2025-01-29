@@ -1,7 +1,9 @@
 # Filename: API_controller.py
 # Creator: Robbie McCray
-from flask import request, jsonify
-from multiMProgram import api_bp
+from flask import Blueprint, request, jsonify
+
+# Blueprint for API routes
+api_bp = Blueprint('api', __name__)
 
 @api_bp.route('/suggest_treatment', methods=['POST'])
 def suggest_treatment():
@@ -14,7 +16,7 @@ def suggest_treatment():
         if not selected_conditions:
             return jsonify({"error": "No conditions provided"}), 400
         
-        # Example response
+        # Example responses
         treatments = {
             "Diabetes": "Insulin therapy",
             "Asthma": "Inhaled corticosteroids",
@@ -26,7 +28,7 @@ def suggest_treatment():
         suggested_treatments = {cond: treatments.get(cond, "Consult a specialist") for cond in selected_conditions}
         alerts = []
 
-        # Add an example alert
+        # example alert
         if "Diabetes" in selected_conditions and "Asthma" in selected_conditions:
             alerts.append("Warning: Drug conflict between Diabetes and Asthma treatments!")
         

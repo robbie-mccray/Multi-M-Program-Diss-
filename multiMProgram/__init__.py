@@ -3,6 +3,7 @@
 
 from flask import Flask, Blueprint
 from flask_cors import CORS
+from .API_controller import api_bp
 
 def create_app():
     app = Flask(__name__)
@@ -10,9 +11,6 @@ def create_app():
 
     # Load configuration settings from config.py
     app.config.from_object('multiMProgram.API_config.Config')
-
-    # Creates a Blueprint for the API routes
-    api_bp = Blueprint('api', __name__)
 
     # Import and register blueprints/controllers
     app.register_blueprint(api_bp)
