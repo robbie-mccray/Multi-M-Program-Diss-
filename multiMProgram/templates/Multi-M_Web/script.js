@@ -23,6 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
         conditionDropdown.value = '';  // Reset dropdown to prompt
     };
 
+    // Event listener for add button
+    addConditionButton.addEventListener("click", addCondition);
+
     // Display selected conditions
     const displaySelectedConditions = () => {
         selectedConditionsContainer.innerHTML = '';
@@ -50,15 +53,12 @@ document.addEventListener("DOMContentLoaded", () => {
         displaySelectedConditions();
     };
 
-    // Event listener for add button
-    addConditionButton.addEventListener("click", addCondition);
-
     // Function to apply conditions and fetch suggestions
     const applyConditions = () => {
         treatmentOutput.innerHTML = "<p>Loading suggestions...</p>";
         alertOutput.innerHTML = "";
 
-        fetch('${BASE_URL}/suggest_treatment', {  // ✅ Make sure this matches backend route
+        fetch('${BASE_URL}/suggest_treatment', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -93,7 +93,5 @@ document.addEventListener("DOMContentLoaded", () => {
             treatmentOutput.innerHTML = `<p>Error: Unable to fetch treatments. ${err.message}</p>`;
         });
     };
-
-    // ✅ Move this after defining applyConditions
     applyButton.addEventListener("click", applyConditions);
 });
