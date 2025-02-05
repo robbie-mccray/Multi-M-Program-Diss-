@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
         treatmentOutput.innerHTML = "<p>Loading suggestions...</p>";
         alertOutput.innerHTML = "";
 
-        fetch('${BASE_URL}/suggest_treatment', {
+        fetch(`${BASE_URL}/suggest_treatment`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
