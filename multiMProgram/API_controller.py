@@ -25,7 +25,7 @@ def suggest_treatment():
 @api_bp.route('/GET_guidelines', methods=['GET'])
 def GET_guidelines():
     try:
-        result = api_service.extract_guideline_data(self, pdf_folder, layout)
+        result = api_service.extract_guideline_data()
         return jsonify({"status": "success", "data": result}), 200
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 500
