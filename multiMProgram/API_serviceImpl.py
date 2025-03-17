@@ -10,7 +10,7 @@ import json
 class APIServiceImpl:
 
     def __init__(self):
-        pdf_folder = "./data/"  # Data folder directory
+        self.pdf_folder = "./data/"  # Data folder directory
         nlp = spacy.load("en_core_sci_sm")  # Load spaCy English biomedical model
         self.layout = spaCyLayout(nlp) # Initialize spaCyLayout for PDF processing
 
@@ -19,22 +19,22 @@ class APIServiceImpl:
         nlp.add_pipe(linker)  # Add linker to the pipeline
 
         # Extract guideline data from PDFs
-        self.parsed_docs = self.extract_guideline_data(pdf_folder, self.layout)
+        self.parsed_docs = self.extract_guideline_data(self.pdf_folder, self.layout)
 
     # WITHIN API_serviceImpl class
-    def extract_guideline_data(self, pdf_folder, layout):
+    def extract_guideline_data(self):
         # Finds PDFs in the given folder, converts them to spaCy Doc objects, and stores them.
         print("Extracting guideline data from PDFs into variable...")
 
         parsed_docs = {}
 
-        for file_name in os.listdir(pdf_folder):
+        for file_name in os.listdir(self.pdf_folder):
             if file_name.endswith(".pdf"):
-                file_path = os.path.join(pdf_folder, file_name)
+                file_path = os.path.join(self.pdf_folder, file_name)
 
                 try:
                     # Process the PDF and convert it into a spaCy Doc object
-                    doc = layout(file_path)
+                    doc = self.layout(file_path)
 
                     # Store the parsed document in a dictionary
                     parsed_docs[os.path.splitext(file_name)[0]] = doc  # Filename as key

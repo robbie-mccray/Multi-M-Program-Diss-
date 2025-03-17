@@ -6,6 +6,8 @@ from .API_serviceImpl import APIServiceImpl
 # Blueprint for API routes
 api_bp = Blueprint('api', __name__)
 
+api_service = APIServiceImpl()
+
 @api_bp.route('/suggest_treatment', methods=['POST'])
 def suggest_treatment():
     try:
@@ -23,7 +25,7 @@ def suggest_treatment():
 @api_bp.route('/GET_guidelines', methods=['GET'])
 def GET_guidelines():
     try:
-        result = APIServiceImpl.extract_guideline_data(self, pdf_folder, layout)
+        result = api_service.extract_guideline_data(self, pdf_folder, layout)
         return jsonify({"status": "success", "data": result}), 200
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 500
