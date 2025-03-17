@@ -1,6 +1,7 @@
 # Filename: API_controller.py
 # Creator: Robbie McCray
 from flask import Blueprint, request, jsonify
+from .API_serviceImpl import APIServiceImpl
 
 # Blueprint for API routes
 api_bp = Blueprint('api', __name__)
@@ -12,29 +13,17 @@ def suggest_treatment():
         data = request.json
         selected_conditions = data.get('conditions', [])
         
-        # Example logic for generating treatment suggestions
+        # no condition error handling
         if not selected_conditions:
             return jsonify({"error": "No conditions provided"}), 400
-        
-        # Example responses
-        treatments = {
-            "Diabetes": "Insulin therapy",
-            "Asthma": "Inhaled corticosteroids",
-            "Heart failure": "ACE inhibitors",
-            "COPD": "Bronchodilators",
-            "Eczema": "Topical steroids"
-        }
-
-        suggested_treatments = {cond: treatments.get(cond, "Consult a specialist") for cond in selected_conditions}
-        alerts = []
-
-        # example alert
-        if "Diabetes" in selected_conditions and "Asthma" in selected_conditions:
-            alerts.append("Warning: Drug conflict between Diabetes and Asthma treatments!")
-        
-        return jsonify({
-            "treatments": suggested_treatments,
-            "alerts": alerts
-        })
+           
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+    
+@api_bp.route('/GET_guidelines', methods=['GET'])
+def GET_guidelines():
+    try:
+        result = APIServiceImpl.extract_guideline_data(self, pdf_folder, layout)
+        return jsonify({"status": "success", "data": result}), 200
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
