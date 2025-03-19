@@ -5,23 +5,24 @@ import scispacy
 from scispacy.linking import EntityLinker
 from spacy_layout import spaCyLayout
 import os.path
-import json
 
 class APIServiceImpl:
 
     def __init__(self):
-        self.pdf_folder = "./data/"  # Data folder directory
+        self.pdf_folder = "multiMProgram/data"  # Data folder directory
         nlp = spacy.load("en_core_sci_sm")  # Load spaCy English biomedical model
         self.layout = spaCyLayout(nlp) # Initialize spaCyLayout for PDF processing
 
         # Load EntityLinker for medical terminology linking
-        linker = EntityLinker(name="umls")
-        nlp.add_pipe(linker)  # Add linker to the pipeline
+        @spacy.registry.misc("scispacy_linker")
+        def create_linker():
+            return EntityLinker(name="umls")
+        
+        nlp.add_pipe("scispacy_linker")  # Add linker to the pipeline
 
         # Extract guideline data from PDFs
-        self.parsed_docs = self.extract_guideline_data(self.pdf_folder, self.layout)
+        self.parsed_docs = self.extract_guideline_data()
 
-    # WITHIN API_serviceImpl class
     def extract_guideline_data(self):
         # Finds PDFs in the given folder, converts them to spaCy Doc objects, and stores them.
         print("Extracting guideline data from PDFs into variable...")
@@ -43,7 +44,7 @@ class APIServiceImpl:
                 except Exception as e:
                     print(f"Error processing {file_name}: {e}")
 
-        print("Finished extracting guideline data into variable.")
+        print("Finished extracting all guideline data.")
         return parsed_docs
 
     
