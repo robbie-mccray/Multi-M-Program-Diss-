@@ -1,5 +1,4 @@
 # Filename: __init.py__
-# Creator: Robbie McCray
 
 from flask import Flask, Blueprint
 from flask_cors import CORS

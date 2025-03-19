@@ -1,5 +1,4 @@
 # Filename: API_config.py
-# Creator: Robbie McCray
 
 class Config:
     DEBUG = True

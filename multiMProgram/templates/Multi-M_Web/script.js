@@ -1,5 +1,4 @@
 // Filename: script.js
-// Creator: Robbie McCray
 
 document.addEventListener("DOMContentLoaded", () => {
     const conditionDropdown = document.getElementById("condition-dropdown");

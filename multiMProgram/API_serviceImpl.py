@@ -1,5 +1,4 @@
 # Filename: API_serviceImpl.py
-# Creator: Robbie McCray
 import spacy
 import scispacy
 from scispacy.linking import EntityLinker

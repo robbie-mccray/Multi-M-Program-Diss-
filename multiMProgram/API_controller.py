@@ -1,5 +1,4 @@
 # Filename: API_controller.py
-# Creator: Robbie McCray
 from flask import Blueprint, request, jsonify
 from .API_serviceImpl import APIServiceImpl
 

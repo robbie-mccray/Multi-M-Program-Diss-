@@ -1,5 +1,4 @@
 # Filename: API_run.py
-# Creator: Robbie McCray
 from multiMProgram import create_app
 
 if __name__ == "__main__":
