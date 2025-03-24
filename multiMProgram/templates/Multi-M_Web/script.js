@@ -1,5 +1,3 @@
-// Filename: script.js
-
 document.addEventListener("DOMContentLoaded", () => {
     const conditionDropdown = document.getElementById("condition-dropdown");
     const addConditionButton = document.getElementById("add-condition");
@@ -19,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
             selectedConditions.push(condition);
             displaySelectedConditions();
         }
-        conditionDropdown.value = '';  // Reset dropdown to prompt
+        conditionDropdown.value = '';
     };
 
     // Event listener for add button
@@ -31,17 +29,12 @@ document.addEventListener("DOMContentLoaded", () => {
         selectedConditions.forEach((condition, index) => {
             const conditionElement = document.createElement("span");
             conditionElement.classList.add("condition-tag");
-
-            // Add the condition name text
             const conditionText = document.createTextNode(condition + " ");
             conditionElement.appendChild(conditionText);
-
-            // Create and style the "X" for removal
             const removeIcon = document.createElement("span");
             removeIcon.innerText = "✕";
             removeIcon.onclick = () => removeCondition(index);
             conditionElement.appendChild(removeIcon);
-
             selectedConditionsContainer.appendChild(conditionElement);
         });
     };
@@ -52,36 +45,53 @@ document.addEventListener("DOMContentLoaded", () => {
         displaySelectedConditions();
     };
 
+    // Function to open tabs
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+
+        // Get all elements with class="tabcontent" and hide them
+        tabcontent = document.getElementsByClassName("tabcontent");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+
+        // Get all elements with class="tablinks" and remove the class "active"
+        tablinks = document.getElementsByClassName("tablinks");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+
+        // Show the current tab and add an "active" class to the clicked tab
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+
     // Function to apply conditions and fetch suggestions
     const applyConditions = () => {
         treatmentOutput.innerHTML = "<p>Loading suggestions...</p>";
         alertOutput.innerHTML = "";
-
         fetch(`${BASE_URL}/suggest_treatment`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ conditions: selectedConditions }) // Send conditions to backend
+            body: JSON.stringify({ conditions: selectedConditions })
         })
         .then(response => {
-            // Check if the response is valid
             if (!response.ok) {
                 throw new Error(`HTTP error! Status: ${response.status}`);
             }
-            return response.json(); // Parse JSON response
+            return response.json();
         })
         .then(data => {
             if (data.error) {
                 treatmentOutput.innerHTML = `<p>Error: ${data.error}</p>`;
             } else {
-                // Display treatments
                 const treatmentEntries = Object.entries(data.treatments)
                     .map(([condition, treatment]) => `<li>${condition}: ${treatment}</li>`)
                     .join('');
                 treatmentOutput.innerHTML = `<ul>${treatmentEntries}</ul>`;
 
-                // Display alerts
                 if (data.alerts && data.alerts.length > 0) {
                     const alertEntries = data.alerts.map(alert => `<p class="alert">${alert}</p>`).join('');
                     alertOutput.innerHTML = alertEntries;
@@ -93,4 +103,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     };
     applyButton.addEventListener("click", applyConditions);
+    // Open the default tab on page load
+    document.getElementById("defaultOpen").click();
 });

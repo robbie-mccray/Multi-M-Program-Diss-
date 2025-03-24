@@ -1,5 +1,3 @@
-<!-- Filename: webpage.html -->
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -27,35 +25,36 @@
                     <option value="Asthma">Asthma</option>
                     <option value="COPD">Chronic Obstructive Pulmonary Disease (COPD)</option>
                     <option value="Osteoarthritis">Osteoarthritis</option>
-                    <!-- Add more conditions as needed -->
                 </select>
                 <button id="add-condition">Add</button>
             </div>
-            <div id="selected-conditions">
-                <!-- List of conditions will dynamically appear here -->
-            </div>
-            <!-- Apply button -->
+            <div id="selected-conditions"></div>
             <button id="apply-button">Apply</button>
         </section>
 
-        <!-- Output Section -->
-        <section id="output-section">
-            <h2>Suggested Treatments</h2>
-            <div id="treatment-output">
-                <!-- Dynamic treatment suggestions will appear here -->
+        <!-- Tab Section -->
+        <div class="tab">
+            <button class="tablinks" onclick="openTab(event, 'Treatments')" id="defaultOpen">Treatments</button>
+            <button class="tablinks" onclick="openTab(event, 'Alerts')">Alerts</button>
+        </div>
 
-            </div>
-        </section>
+        <!-- Tab Content -->
+        <div id="Treatments" class="tabcontent">
+            <h3>Suggested Treatments</h3>
+            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+            <div id="treatment-output"></div>
+        </div>
 
-        <!-- Alerts Section -->
-        <section id="alerts-section">
-            <h2>Alerts & Contraindications</h2>
-            <div id="alert-output">
-                <!-- Dynamic alerts will appear here -->
-
-            </div>
-        </section>
+        <div id="Alerts" class="tabcontent">
+            <h3>Alerts & Contraindications</h3>
+            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+            <div id="alert-output"></div>
+        </div>
     </main>
+
+    <footer>
+        <p>&copy; 2025 Clinical Decision Support</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>

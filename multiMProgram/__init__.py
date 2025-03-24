@@ -1,5 +1,3 @@
-# Filename: __init.py__
-
 from flask import Flask, Blueprint
 from flask_cors import CORS
 from .API_controller import api_bp
