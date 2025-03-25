@@ -44,6 +44,19 @@ class APIServiceImpl:
         print("Finished extracting all guideline data.")
         return self.parsed_docs
     
+    def get_text():
+        return
+    
+    def get_text_extraction():
+        return
+    
+    def get_chemicals_mentioned():
+        return
+    
+    def get_contraindications():
+        return
+    
+    
     # parsed_docs getter
     def get_guidelines(self):
         return self.parsed_docs

@@ -20,36 +20,62 @@
             <div class="condition-input">
                 <select id="condition-dropdown">
                     <option value="" disabled selected>Select a condition</option>
-                    <option value="Diabetes">Type 2 Diabetes</option>
-                    <option value="Heart failure">Heart failure</option>
+                    <option value="Diabetes">Diabetes</option>
+                    <option value="Chronic Heart failure">Chronic Heart failure</option>
                     <option value="Asthma">Asthma</option>
-                    <option value="COPD">Chronic Obstructive Pulmonary Disease (COPD)</option>
-                    <option value="Osteoarthritis">Osteoarthritis</option>
+                    <option value="Chronic Pain">Chronic Pain</option>
+                    <option value="Epilepsy">Epilepsy</option>
+                    <option value="Schizophrenia">Schizophrenia</option>
                 </select>
-                <button id="add-condition">Add</button>
+                <button id="add-condition" class="button">Add</button>
             </div>
             <div id="selected-conditions"></div>
-            <button id="apply-button">Apply</button>
+            <div id = "apply-container">
+                <button id="apply-button"  class="button">Apply</button>
+            </div>
         </section>
 
-        <!-- Tab Section -->
+        <!-- Tab Section --> 
+        <!-- <button class="tablinks" onclick="openTab(event, '')"></button> -->
         <div class="tab">
-            <button class="tablinks" onclick="openTab(event, 'Treatments')" id="defaultOpen">Treatments</button>
-            <button class="tablinks" onclick="openTab(event, 'Alerts')">Alerts</button>
+            <button class="tablinks" onclick="openTab(event, 'Text')" id="defaultOpen">Text</button>
+            <button class="tablinks" onclick="openTab(event, 'Text Extraction')">Relevant Text Extraction</button>
+            <button class="tablinks" onclick="openTab(event, 'Chemicals Mentioned')">Chemicals Mentioned</button>
+            <button class="tablinks" onclick="openTab(event, 'Matcher')">Matcher</button>
+            <button class="tablinks" onclick="openTab(event, 'Contraindications')">Contraindications</button>
         </div>
 
         <!-- Tab Content -->
-        <div id="Treatments" class="tabcontent">
-            <h3>Suggested Treatments</h3>
+        <div id="text" class="tabcontent">
+            <h3>Text:</h3>
             <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
-            <div id="treatment-output"></div>
+            <div id="text-output" class="scrollable-container"></div>
         </div>
 
-        <div id="Alerts" class="tabcontent">
-            <h3>Alerts & Contraindications</h3>
+        <div id="text-extraction" class="tabcontent">
+            <h3>Relevant Text Extracted:</h3>
             <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
-            <div id="alert-output"></div>
+            <div id="text-extraction-output" class="scrollable-container"></div>
         </div>
+
+        <div id="chemicals-mentioned" class="tabcontent">
+            <h3>Chemicals Mentioned:</h3>
+            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+            <div id="chemicals-mentioned-output" class="scrollable-container"></div>
+        </div>
+
+        <div id="matcher" class="tabcontent">
+            <h3>Text:</h3>
+            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+            <div id="matcher-output" class="scrollable-container"></div>
+        </div>
+
+        <div id="contraindications" class="tabcontent">
+            <h3>Text:</h3>
+            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+            <div id="contraindications-output" class="scrollable-container"></div>
+        </div>
+        
     </main>
 
     <footer>

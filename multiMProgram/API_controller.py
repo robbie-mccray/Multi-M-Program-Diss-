@@ -6,20 +6,36 @@ api_bp = Blueprint('api', __name__)
 
 api_service = APIServiceImpl()
 
-@api_bp.route('/suggest_treatment', methods=['POST'])
-def suggest_treatment():
+@api_bp.route('/get_tab_data', methods=['POST'])
+def get_tab_data():
     try:
-        # Retrieves the selected conditions from the frontend
         data = request.json
         selected_conditions = data.get('conditions', [])
-        
-        # no condition error handling
+
         if not selected_conditions:
             return jsonify({"error": "No conditions provided"}), 400
-           
+
+        # Fetch data for each tab based on selected conditions
+        text = api_service.get_text(selected_conditions)
+        text_extraction = api_service.get_text_extraction(selected_conditions)
+        chemicals = api_service.get_chemicals_mentioned(selected_conditions)
+        matcher = api_service.get_matcher(selected_conditions)
+        contraindications = api_service.get_contraindications(selected_conditions)
+
+        response_data = {
+            "text": text,
+            "text_extraction": text_extraction,
+            "chemicals": chemicals,
+            "matcher": matcher,
+            "contraindications": contraindications
+        }
+
+        return jsonify(response_data), 200
+
     except Exception as e:
         return jsonify({"error": str(e)}), 500
-    
+
+
 @api_bp.route('/GET_guidelines', methods=['GET'])
 def GET_guidelines():
     try:
