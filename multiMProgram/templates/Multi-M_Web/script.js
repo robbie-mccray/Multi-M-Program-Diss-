@@ -55,6 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
         defaultOpen.click();
     }
 
+    
+
     // Apply conditions and fetch data
     const applyConditions = () => {
         if (selectedConditions.length === 0) {
@@ -91,12 +93,75 @@ document.addEventListener("DOMContentLoaded", () => {
                 matcherOutput.innerHTML = errorMsg;
                 contraindicationsOutput.innerHTML = errorMsg;
             } else {
+
+                // TEXT SECTION
                 // Populate data for each tab OR No data available
-                textOutput.innerHTML = data.text || "<p>No data available</p>";
-                textExtractionOutput.innerHTML = data.text_extraction || "<p>No data available</p>";
-                chemicalsMentionedOutput.innerHTML = data.chemicals || "<p>No data available</p>";
-                matcherOutput.innerHTML = data.matcher || "<p>No data available</p>";
-                contraindicationsOutput.innerHTML = data.contraindications || "<p>No data available</p>";
+                let textHTML = "";
+                for (const condition in data.text) {
+                    textHTML += `
+                        <div class="condition-box">
+                            <h4>${condition}</h4>
+                            <p>${data.text[condition] || "No data available"}</p>
+                        </div>
+                    `;
+                }
+                textOutput.innerHTML = textHTML;
+
+                // TEXT EXTRACTION SECTION
+                let extractionHTML = "";
+                for (const condition in data.text_extraction) {
+                    extractionHTML += `
+                        <div class="condition-box">
+                            <h4>${condition}</h4>
+                            <ul>
+                    `;
+                    for (const header in data.text_extraction[condition]) {
+                        extractionHTML += `
+                            <li><strong>${header}</strong>: ${data.text_extraction[condition][header]}</li>
+                        `;
+                    }
+                    extractionHTML += `
+                            </ul>
+                        </div>
+                    `;
+                }
+                textExtractionOutput.innerHTML = extractionHTML;
+
+                // CHEMICALS MENTIONED SECTION
+                let chemicalsHTML = "";
+                for (const condition in data.chemicals) {
+                    chemicalsHTML += `
+                        <div class="condition-box">
+                            <h4>${condition}</h4>
+                            <p>${data.chemicals[condition] || "No chemicals mentioned"}</p>
+                        </div>
+                    `;
+                }
+                chemicalsMentionedOutput.innerHTML = chemicalsHTML;
+
+                // MATCHER SECTION
+                let matcherHTML = "";
+                for (const condition in data.matcher) {
+                    matcherHTML += `
+                        <div class="condition-box">
+                            <h4>${condition}</h4>
+                            <p>${data.matcher[condition] || "No matcher data"}</p>
+                        </div>
+                    `;
+                }
+                matcherOutput.innerHTML = matcherHTML;
+
+                // CONTRAINDICATIONS SECTION
+                let contraindicationsHTML = "";
+                for (const condition in data.contraindications) {
+                    contraindicationsHTML += `
+                        <div class="condition-box">
+                            <h4>${condition}</h4>
+                            <p>${data.contraindications[condition] || "No contraindications found"}</p>
+                        </div>
+                    `;
+                }
+                contraindicationsOutput.innerHTML = contraindicationsHTML;
             }
         })
         .catch(err => {
