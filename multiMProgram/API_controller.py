@@ -8,6 +8,8 @@ api_service = APIServiceImpl()
 
 @api_bp.route('/get_tab_data', methods=['POST'])
 def get_tab_data():
+    # Entry point for frontend to fetch all condition-related content
+    # Collects data for every tab via APIServiceImpl
     try:
         data = request.json
         selected_conditions = data.get('conditions', [])
@@ -16,30 +18,29 @@ def get_tab_data():
             return jsonify({"error": "No conditions provided"}), 400
 
         # Fetch data for each tab based on selected conditions
-        text = api_service.get_text(selected_conditions)
-        text_extraction = api_service.get_text_extraction(selected_conditions)
-        chemicals = api_service.get_chemicals_mentioned(selected_conditions)
-        matcher = api_service.get_matcher(selected_conditions)
-        contraindications = api_service.get_contraindications(selected_conditions)
+        try:
+            text = api_service.get_text(selected_conditions)
+            text_extraction = api_service.get_text_extraction(selected_conditions)
+            chemicals = api_service.get_chemicals_mentioned(selected_conditions)
+            matcher = api_service.get_matcher(selected_conditions)
+            contraindications = api_service.get_contraindications(selected_conditions)
+            
+            response_data = {
+                "text": text if text else "No text available",
+                "text_extraction": text_extraction if text_extraction else "No data available",
+                "chemicals": chemicals if chemicals else "No data available",
+                "matcher": matcher if matcher else "No data available",
+                "contraindications": contraindications if contraindications else "No data available"
+            }
 
-        response_data = {
-            "text": text,
-            "text_extraction": text_extraction,
-            "chemicals": chemicals,
-            "matcher": matcher,
-            "contraindications": contraindications
-        }
+            # print("Response data:", response_data)  # Debugging statement
 
-        return jsonify(response_data), 200
+            return jsonify(response_data), 200
+
+        except Exception as inner_e:
+            print(f"Error during data fetching: {inner_e}")
+            return jsonify({"error": str(inner_e)}), 500
 
     except Exception as e:
+        print(f"Error in API endpoint: {e}")
         return jsonify({"error": str(e)}), 500
-
-
-@api_bp.route('/GET_guidelines', methods=['GET'])
-def GET_guidelines():
-    try:
-        result = api_service.get_guidelines()
-        return jsonify({"status": "success", "data": result}), 200
-    except Exception as e:
-        return jsonify({"status": "error", "message": str(e)}), 500

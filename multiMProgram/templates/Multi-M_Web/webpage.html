@@ -48,38 +48,38 @@
         <!-- Tab Content -->
         <div id="text" class="tabcontent">
             <h3>Text:</h3>
-            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+            <p>This function gets the text from the guidelines of all the selected conditions and displays them in seperate boxes for the user to read.</p>
             <div id="text-output" class="scrollable-container"></div>
         </div>
 
         <div id="text-extraction" class="tabcontent">
             <h3>Relevant Text Extracted:</h3>
-            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+            <p>This function attempts to use keywords to search guidelines of all selected condtions to find specific text related to the management and treatment of the condition. (Can extract text that isn't relevant or miss text about management or treatment of condition due to not ahving necessary keyword or incorrect PDF parsing)</p>
             <div id="text-extraction-output" class="scrollable-container"></div>
         </div>
 
         <div id="chemicals-mentioned" class="tabcontent">
             <h3>Chemicals Mentioned:</h3>
-            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+            <p>This function uses a nlp model called "en_ner_bc5cdr_md" to search the text using Named Entity Recognition (NER) to find chemicals in the text. However, due to the nlp sometimes picking up things that are not chemicals. This function also removes duplicate mentions of found chemicals to aid the user and with the included UMLS semantic type linking it highlights chemicals <span style="color: green; font-weight: bold;">green</span> with semantic types that are most likely to being pharmacologically useful. (Can pick up words or abbreviations that are not chemicals use with care)</p>
             <div id="chemicals-mentioned-output" class="scrollable-container"></div>
         </div>
 
         <div id="matcher" class="tabcontent">
-            <h3>Text:</h3>
-            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+            <h3>Matcher:</h3>
+            <p>This function uses a nlp model called "en_ner_bc5cdr_md" to search the text using Named Entity Recognition (NER) to find diseases and then it goes through the diseases and sees if any other selected conditions are mentioned in other guidelines.</p>
             <div id="matcher-output" class="scrollable-container"></div>
         </div>
 
         <div id="contraindications" class="tabcontent">
-            <h3>Text:</h3>
-            <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+            <h3>Contraindications:</h3>
+            <p>This function uses selected conditions to retrieve stored data on possible contraindications between selected conditions. (May not store all contraindications use with care.)</p>
             <div id="contraindications-output" class="scrollable-container"></div>
         </div>
         
     </main>
 
     <footer>
-        <p>&copy; 2025 Clinical Decision Support</p>
+        <p>2025 Clinical Decision Support</p>
     </footer>
 
     <script src="script.js"></script>

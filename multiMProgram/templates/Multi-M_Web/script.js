@@ -14,6 +14,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let selectedConditions = [];
 
+    const priorityTypes = new Set([
+        "T109", // Organic Chemical
+        "T121", // Pharmacologic Substance
+        "T125", // Hormone
+        "T127", // Vitamin
+        "T195", // Antibiotic
+        "T197", // Inorganic Chemical
+        "T200", // Clinical Drug
+    ]);
+
     // Function to add a condition
     const addCondition = () => {
         const condition = conditionDropdown.value;
@@ -84,6 +94,8 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             return response.json();
         })
+        // Build HTML for each tab’s output based on server response
+        // Populates tab sections like "Text", "Chemicals Mentioned", etc.
         .then(data => {
             if (data.error) {
                 const errorMsg = `<p>Error: ${data.error}</p>`;
@@ -109,46 +121,90 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // TEXT EXTRACTION SECTION
                 let extractionHTML = "";
-                for (const condition in data.text_extraction) {
+                const extractionContent = data.text_extraction;
+
+                for (const condition in extractionContent) {
+                    const headers = extractionContent[condition];
+                    let sectionHTML = "";
+
+                    for (const header in headers) {
+                        sectionHTML += `
+                            <h5>${header}</h5>
+                            <p>${headers[header]}</p>
+                        `;
+                    }
+
                     extractionHTML += `
                         <div class="condition-box">
                             <h4>${condition}</h4>
-                            <ul>
-                    `;
-                    for (const header in data.text_extraction[condition]) {
-                        extractionHTML += `
-                            <li><strong>${header}</strong>: ${data.text_extraction[condition][header]}</li>
-                        `;
-                    }
-                    extractionHTML += `
-                            </ul>
+                            ${sectionHTML || "<p>No relevant sections found.</p>"}
                         </div>
                     `;
                 }
-                textExtractionOutput.innerHTML = extractionHTML;
+
+                textExtractionOutput.innerHTML = extractionHTML || "<p>No data available</p>";
 
                 // CHEMICALS MENTIONED SECTION
                 let chemicalsHTML = "";
+
                 for (const condition in data.chemicals) {
+                    const entries = data.chemicals[condition];
+
+                    let content = "";
+
+                    if (Array.isArray(entries)) {
+                        entries.forEach(entry => {
+                            const { text, umls } = entry;
+                            let umlsInfo = "";
+
+                            umls.forEach(link => {
+                                const isPriority = link.types.some(type => priorityTypes.has(type));
+                                const style = isPriority ? 'style="color: green; font-weight: bold;"' : '';
+                                umlsInfo += `<li ${style}>${link.name} (${link.cui}) [${link.types.join(', ')}]</li>`;
+                            });
+
+                            content += `
+                                <div>
+                                    <strong>${text}</strong>
+                                    <ul>${umlsInfo}</ul>
+                                </div>
+                            `;
+                        });
+                    } else {
+                        content = `<p>${entries}</p>`; // Handles "No chemicals mentioned" fallback
+                    }
+
                     chemicalsHTML += `
                         <div class="condition-box">
                             <h4>${condition}</h4>
-                            <p>${data.chemicals[condition] || "No chemicals mentioned"}</p>
+                            ${content}
                         </div>
                     `;
                 }
+
                 chemicalsMentionedOutput.innerHTML = chemicalsHTML;
 
                 // MATCHER SECTION
                 let matcherHTML = "";
                 for (const condition in data.matcher) {
+                    const sectionMap = data.matcher[condition];
+                    let sectionHTML = "";
+                
+                    for (const header in sectionMap) {
+                        sectionHTML += `
+                            <h5>${header}</h5>
+                            <p>${sectionMap[header]}</p>
+                        `;
+                    }
+                
                     matcherHTML += `
                         <div class="condition-box">
                             <h4>${condition}</h4>
-                            <p>${data.matcher[condition] || "No matcher data"}</p>
+                            ${sectionHTML || "<p>No relevant matches found.</p>"}
                         </div>
                     `;
-                }
+                }            
+                
                 matcherOutput.innerHTML = matcherHTML;
 
                 // CONTRAINDICATIONS SECTION
@@ -178,6 +234,7 @@ document.addEventListener("DOMContentLoaded", () => {
     applyButton.addEventListener("click", applyConditions);
 });
 
+// Matches button click to corresponding tab panel
 window.openTab = function(evt, tabName) {
     var i, tabcontent, tablinks;
 

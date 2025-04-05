@@ -1,0 +1,40 @@
+{
+  "Asthma": {
+    "Chronic Heart failure": ["Beta blockers", "NSAIDs"],
+    "Diabetes": ["Corticosteroids"],
+    "Epilepsy": ["Theophylline", "Valproic acid"],
+    "Schizophrenia": ["Clozapine", "Anticholinergics"]
+  },
+  "Chronic Heart failure": {
+    "Asthma": ["Beta blockers", "NSAIDs"],
+    "Diabetes": ["Thiazolidinediones", "NSAIDs"],
+    "Epilepsy": ["Calcium channel blockers"],
+    "Schizophrenia": ["Clozapine"]
+  },
+  "Chronic Pain": {
+    "Diabetes": ["Tricyclic antidepressants"],
+    "Epilepsy": ["Opioids", "Tramadol"],
+    "Schizophrenia": ["Opioids", "Clozapine"]
+  },
+  "Diabetes": {
+    "Asthma": ["Corticosteroids"],
+    "Chronic Heart failure": ["Thiazolidinediones", "NSAIDs"],
+    "Chronic Pain": ["Tricyclic antidepressants"],
+    "Epilepsy": ["Phenytoin", "Carbamazepine"],
+    "Schizophrenia": ["Olanzapine", "Clozapine"]
+  },
+  "Epilepsy": {
+    "Asthma": ["Theophylline", "Valproic acid"],
+    "Chronic Heart failure": ["Calcium channel blockers"],
+    "Chronic Pain": ["Opioids", "Tramadol"],
+    "Diabetes": ["Phenytoin", "Carbamazepine"],
+    "Schizophrenia": ["Carbamazepine", "Valproic acid"]
+  },
+  "Schizophrenia": {
+    "Asthma": ["Clozapine", "Anticholinergics"],
+    "Chronic Heart failure": ["Clozapine"],
+    "Chronic Pain": ["Opioids", "Clozapine"],
+    "Diabetes": ["Olanzapine", "Clozapine"],
+    "Epilepsy": ["Carbamazepine", "Valproic acid"]
+  }
+}

@@ -1,3 +1,7 @@
+html, body {
+    height: 100%;
+}
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
@@ -8,6 +12,8 @@ body {
     background-color: #f5f5f5;
     width: 100%;
     box-sizing: border-box;
+    overflow-x: hidden;
+    min-height: 100vh; /* Ensures body takes at least full screen height */
 }
 
 header {
@@ -28,6 +34,7 @@ main {
     max-width: 1200px;
     padding: 1em;
     box-sizing: border-box;
+    flex: 1; /* Fills remaining space between header and footer */
 }
 
 section {
@@ -95,7 +102,6 @@ h2 {
     background-color: #005bb5;
 }
 
-/* Specific Button Identifiers (optional for additional customization) */
 #add-condition,
 #apply-button {
     background-color: #0073e6;
@@ -111,7 +117,7 @@ h2 {
 #selected-conditions {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;  /* Adds space between each condition */
+    gap: 8px;
     margin-top: 1em;
 }
 
@@ -121,7 +127,7 @@ h2 {
     border-radius: 20px;
     background-color: #f0f0f0;
     display: flex;
-    align-items: center;  /* Aligns content vertically */
+    align-items: center;
     gap: 4px;  /* Space between text and "X" */
     cursor: pointer;
 }
@@ -130,7 +136,7 @@ h2 {
     color: red;
     font-weight: bold;
     cursor: pointer;
-    line-height: 1;  /* Ensure line height doesn't shift alignment */
+    line-height: 1;
 }
 
 .alert {
@@ -146,8 +152,8 @@ h2 {
     background-color: #0073e6;
     border-top: 1px solid #005bb5;
     margin-top: 1em;
-    border-radius: 20px; /* Rounds the outer corners */
-    overflow: hidden; /* Ensures rounded corners are properly displayed */
+    border-radius: 20px;
+    overflow: hidden;
 }
 
 .tab-container {
@@ -185,7 +191,7 @@ h2 {
     padding: 1em;
     margin: 1em 0;
     background-color: white;
-    border-radius: 8px; /* Rounded corners like conditions box */
+    border-radius: 8px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
     width: 100%;
     animation: fadeEffect 0.5s;
@@ -200,13 +206,13 @@ h2 {
 /* TAB CONTENT BOX STYLE */
 .scrollable-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 1em;
     margin: 1em 0;
 }
 
 .condition-box {
-    height: 250px;
+    max-height: 400px;
     padding: 0.5em;
     background-color: #e0e0e0;
     border-radius: 8px;
@@ -221,20 +227,35 @@ h2 {
     color: #333;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 700px) {
     .scrollable-container {
         grid-template-columns: 1fr;
     }
 }
 
+/* Chemicals Mentioned */
+.chemical-entry {
+    margin-bottom: 0.8em;
+}
+
+.chemical-entry ul {
+    margin: 0.3em 0 0 1em;
+    padding-left: 1em;
+}
+
+.chem-label {
+    color: #555;
+    font-size: 0.9em;
+    margin-left: 0.4em;
+}
 
 footer {
     background-color: #0073e6;
     color: white;
-    padding: 0.5em; /* Reduced padding */
+    padding: 0.5em;
     text-align: center;
     width: 100%;
     margin-top: auto;
-    font-size: 0.75em; /* Slightly reduced font size */
-    line-height: 0.5; /* Compact line height */
+    font-size: 0.75em;
+    line-height: 0.5;
 }
