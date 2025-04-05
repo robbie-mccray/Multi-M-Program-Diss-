@@ -1,6 +1,6 @@
+REQUIREMENTS:
+Probably has to be 3.12.9 python
 visual studio build tools
-
-Has to be 3.12.9 python and above:
 pip install flask
 pip install flask_cors
 pip install -U pip setuptools wheel
