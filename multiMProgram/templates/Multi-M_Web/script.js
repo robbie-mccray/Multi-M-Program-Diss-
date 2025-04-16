@@ -213,10 +213,39 @@ document.addEventListener("DOMContentLoaded", () => {
                 // CONTRAINDICATIONS SECTION
                 let contraindicationsHTML = "";
                 for (const condition in data.contraindications) {
+                    const entries = data.contraindications[condition];
+                    
+                    let content = "";
+
+                    if (Array.isArray(entries)) {
+                        entries.forEach(entry => {
+                            const severityStyle = {
+                                "high": "color: red; font-weight: bold;",
+                                "moderate": "color: orange; font-weight: bold;",
+                                "low": "color: green; font-weight: bold;"
+                            }[entry.severity.toLowerCase()] || "color: gray;";
+
+                            const agentList = entry.agents.map(agent => `<li>${agent}</li>`).join("");
+
+                            content += `
+                                <div class="chemical-entry">
+                                    <p><strong>With:</strong> ${entry.with}</p>
+                                    <p><strong>Type:</strong> ${entry.type}</p>
+                                    <p><strong>Severity:</strong> <span style="${severityStyle}">${entry.severity}</span></p>
+                                    <p><strong>Agents:</strong><ul>${agentList}</ul></p>
+                                    <p><strong>Explanation:</strong> ${entry.explanation}</p>
+                                    <hr>
+                                </div>
+                            `;
+                        });
+                    } else {
+                        content = `<p>${entries}</p>`;
+                    }
+
                     contraindicationsHTML += `
                         <div class="condition-box">
                             <h4>${condition}</h4>
-                            <p>${data.contraindications[condition] || "No contraindications found"}</p>
+                            ${content}
                         </div>
                     `;
                 }

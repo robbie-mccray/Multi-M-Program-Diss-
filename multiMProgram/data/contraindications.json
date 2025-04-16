@@ -1,40 +1,123 @@
 {
-  "Asthma": {
-    "Chronic Heart failure": ["Beta blockers", "NSAIDs"],
-    "Diabetes": ["Corticosteroids"],
-    "Epilepsy": ["Theophylline", "Valproic acid"],
-    "Schizophrenia": ["Clozapine", "Anticholinergics"]
-  },
-  "Chronic Heart failure": {
-    "Asthma": ["Beta blockers", "NSAIDs"],
-    "Diabetes": ["Thiazolidinediones", "NSAIDs"],
-    "Epilepsy": ["Calcium channel blockers"],
-    "Schizophrenia": ["Clozapine"]
-  },
-  "Chronic Pain": {
-    "Diabetes": ["Tricyclic antidepressants"],
-    "Epilepsy": ["Opioids", "Tramadol"],
-    "Schizophrenia": ["Opioids", "Clozapine"]
-  },
   "Diabetes": {
-    "Asthma": ["Corticosteroids"],
-    "Chronic Heart failure": ["Thiazolidinediones", "NSAIDs"],
-    "Chronic Pain": ["Tricyclic antidepressants"],
-    "Epilepsy": ["Phenytoin", "Carbamazepine"],
-    "Schizophrenia": ["Olanzapine", "Clozapine"]
+    "Chronic Heart failure": [
+      {
+        "type": "drug-drug",
+        "severity": "high",
+        "agents": ["Metformin", "Beta-blockers"],
+        "explanation": "Metformin can increase the risk of lactic acidosis in patients with heart failure."
+      }
+    ],
+    "Epilepsy": [
+      {
+        "type": "drug-condition",
+        "severity": "moderate",
+        "agents": ["Insulin"],
+        "explanation": "Insulin-induced hypoglycemia may trigger seizures in patients with epilepsy."
+      }
+    ],
+    "Schizophrenia": [
+      {
+        "type": "drug-drug",
+        "severity": "moderate",
+        "agents": ["Corticosteroids"],
+        "explanation": "Corticosteroids used for diabetic complications may exacerbate psychiatric symptoms."
+      }
+    ]
   },
+
+  "Chronic Heart failure": {
+    "Diabetes": [
+      {
+        "type": "drug-drug",
+        "severity": "high",
+        "agents": ["Metformin", "Beta-blockers"],
+        "explanation": "Same interaction from the perspective of heart failure — avoid Metformin in unstable CHF."
+      }
+    ],
+    "Asthma": [
+      {
+        "type": "drug-drug",
+        "severity": "high",
+        "agents": ["Beta-blockers"],
+        "explanation": "Non-selective beta-blockers may trigger bronchospasm in asthma patients."
+      }
+    ]
+  },
+
+  "Asthma": {
+    "Chronic Heart failure": [
+      {
+        "type": "drug-drug",
+        "severity": "high",
+        "agents": ["Beta-blockers"],
+        "explanation": "Beta-blockers used in CHF may worsen asthma symptoms by blocking bronchial relaxation."
+      }
+    ],
+    "Schizophrenia": [
+      {
+        "type": "drug-drug",
+        "severity": "low",
+        "agents": ["Theophylline", "Clozapine"],
+        "explanation": "Theophylline levels can be increased by antipsychotics, raising toxicity risk."
+      }
+    ]
+  },
+
+  "Chronic Pain": {
+    "Epilepsy": [
+      {
+        "type": "drug-drug",
+        "severity": "moderate",
+        "agents": ["Tramadol", "Gabapentin"],
+        "explanation": "Tramadol lowers seizure threshold and may interact with antiepileptics like Gabapentin."
+      }
+    ],
+    "Schizophrenia": [
+      {
+        "type": "drug-drug",
+        "severity": "moderate",
+        "agents": ["Opioids", "Antipsychotics"],
+        "explanation": "Combined sedative effects can increase risk of CNS depression and respiratory issues."
+      }
+    ]
+  },
+
   "Epilepsy": {
-    "Asthma": ["Theophylline", "Valproic acid"],
-    "Chronic Heart failure": ["Calcium channel blockers"],
-    "Chronic Pain": ["Opioids", "Tramadol"],
-    "Diabetes": ["Phenytoin", "Carbamazepine"],
-    "Schizophrenia": ["Carbamazepine", "Valproic acid"]
+    "Chronic Pain": [
+      {
+        "type": "drug-drug",
+        "severity": "moderate",
+        "agents": ["Tramadol", "Gabapentin"],
+        "explanation": "Tramadol use in epilepsy patients can cause breakthrough seizures, especially with Gabapentin."
+      }
+    ],
+    "Diabetes": [
+      {
+        "type": "drug-condition",
+        "severity": "moderate",
+        "agents": ["Insulin"],
+        "explanation": "Hypoglycemia can precipitate seizure activity in sensitive patients."
+      }
+    ]
   },
+
   "Schizophrenia": {
-    "Asthma": ["Clozapine", "Anticholinergics"],
-    "Chronic Heart failure": ["Clozapine"],
-    "Chronic Pain": ["Opioids", "Clozapine"],
-    "Diabetes": ["Olanzapine", "Clozapine"],
-    "Epilepsy": ["Carbamazepine", "Valproic acid"]
+    "Diabetes": [
+      {
+        "type": "drug-drug",
+        "severity": "moderate",
+        "agents": ["Olanzapine", "Risperidone"],
+        "explanation": "Atypical antipsychotics may worsen insulin resistance, complicating diabetes management."
+      }
+    ],
+    "Asthma": [
+      {
+        "type": "drug-drug",
+        "severity": "low",
+        "agents": ["Clozapine", "Theophylline"],
+        "explanation": "Clozapine may raise serum levels of theophylline, increasing side effect risk."
+      }
+    ]
   }
 }

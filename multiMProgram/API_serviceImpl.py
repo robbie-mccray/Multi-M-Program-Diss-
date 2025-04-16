@@ -278,35 +278,34 @@ class APIServiceImpl:
     
     def get_contraindications(self, selected_conditions):
         # Get contraindications from JSON file
-        print("Loading contraindications from JSON...")
         result = {condition: [] for condition in selected_conditions}
         file_path = os.path.join(self.pdf_folder, "contraindications.json")
 
         if not os.path.exists(file_path):
-            print("Contraindications file not found.")
             return {cond: "No contraindications data available" for cond in selected_conditions}
 
         with open(file_path, "r") as f:
             contraindications_data = json.load(f)
 
         for condition in selected_conditions:
-            if condition not in contraindications_data:
-                result[condition] = "No contraindications data available."
-                continue
-
+            condition_data = contraindications_data.get(condition, {})
             for other in selected_conditions:
                 if other == condition:
                     continue
-                contraindications = contraindications_data[condition].get(other)
-                if contraindications:
-                    entry = f"With <b>{other}</b>: " + ", ".join(contraindications)
-                    result[condition].append(entry)
+                conflict_entries = condition_data.get(other, [])
+                for entry in conflict_entries:
+                    result[condition].append({
+                        "with": other,
+                        "type": entry.get("type", "unknown"),
+                        "severity": entry.get("severity", "unknown"),
+                        "agents": entry.get("agents", []),
+                        "explanation": entry.get("explanation", "No explanation provided.")
+                    })
 
-        for condition in result:
-            if isinstance(result[condition], list) and result[condition]:
-                result[condition] = "<br>".join(result[condition])
-            elif isinstance(result[condition], list):
-                result[condition] = "No common contraindications found."
+        # Format fallback if nothing found
+        for cond, val in result.items():
+            if not val:
+                result[cond] = "No contraindications found."
 
         return result
     
