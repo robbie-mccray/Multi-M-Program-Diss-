@@ -72,12 +72,6 @@ h2 {
     margin: 0;
 }
 
-#selected-conditions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
 #apply-container {
     display: flex;
     justify-content: flex-end;
@@ -102,18 +96,7 @@ h2 {
     background-color: #005bb5;
 }
 
-#add-condition,
-#apply-button {
-    background-color: #0073e6;
-    color: #fff;
-}
-
-#add-condition:hover,
-#apply-button:hover {
-    background-color: #005bb5;
-}
-
-
+/* Condition tag stuff */
 #selected-conditions {
     display: flex;
     flex-wrap: wrap;
@@ -139,12 +122,6 @@ h2 {
     line-height: 1;
 }
 
-.alert {
-    color: red;
-    font-weight: bold;
-}
-
-
 /* TAB STYLES */
 .tab {
     display: flex;
@@ -154,13 +131,6 @@ h2 {
     margin-top: 1em;
     border-radius: 20px;
     overflow: hidden;
-}
-
-.tab-container {
-    display: flex;
-    justify-content: center;
-    margin: 1em 0;
-    width: 100%;
 }
 
 .tab button {

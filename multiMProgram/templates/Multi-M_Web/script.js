@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Declare variables at the top
+    // Element references for condition UI and output sections
     const conditionDropdown = document.getElementById("condition-dropdown");
     const addConditionButton = document.getElementById("add-condition");
     const selectedConditionsContainer = document.getElementById("selected-conditions");
@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "T200", // Clinical Drug
     ]);
 
-    // Function to add a condition
+    // Adds a selected condition to the list if it's not already present
     const addCondition = () => {
         const condition = conditionDropdown.value;
         if (condition && !selectedConditions.includes(condition)) {
@@ -33,11 +33,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         conditionDropdown.value = '';
     };
-
-    // Event listener for add button
     addConditionButton.addEventListener("click", addCondition);
 
-    // Display selected conditions
+    // Renders selected conditions as dismissible tags
     const displaySelectedConditions = () => {
         selectedConditionsContainer.innerHTML = '';
         selectedConditions.forEach((condition, index) => {
@@ -65,12 +63,15 @@ document.addEventListener("DOMContentLoaded", () => {
         defaultOpen.click();
     }
 
-    
-
-    // Apply conditions and fetch data
+    // Sends selected conditions to the backend and updates all tab content
     const applyConditions = () => {
         if (selectedConditions.length === 0) {
-            textOutput.innerHTML = "<p>No conditions selected.</p>";
+            const noSelectionMsg = "<p>No conditions selected.</p>";
+            textOutput.innerHTML = noSelectionMsg;
+            textExtractionOutput.innerHTML = noSelectionMsg;
+            chemicalsMentionedOutput.innerHTML = noSelectionMsg;
+            matcherOutput.innerHTML = noSelectionMsg;
+            contraindicationsOutput.innerHTML = noSelectionMsg;
             return;
         }
 
@@ -81,6 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
         matcherOutput.innerHTML = "<p>Loading data...</p>";
         contraindicationsOutput.innerHTML = "<p>Loading data...</p>";
 
+        // Attempts Communication with backend
         fetch(`${BASE_URL}/get_tab_data`, {
             method: 'POST',
             headers: {
@@ -105,9 +107,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 matcherOutput.innerHTML = errorMsg;
                 contraindicationsOutput.innerHTML = errorMsg;
             } else {
-
+                // Dynamically build and insert HTML for each condition in each tab
                 // TEXT SECTION
-                // Populate data for each tab OR No data available
                 let textHTML = "";
                 for (const condition in data.text) {
                     textHTML += `
@@ -156,13 +157,15 @@ document.addEventListener("DOMContentLoaded", () => {
                         entries.forEach(entry => {
                             const { text, umls } = entry;
                             let umlsInfo = "";
-
+                            
+                            // Priority UMLS semantic types are coloured green and umls info is appended
                             umls.forEach(link => {
-                                const isPriority = link.types.some(type => priorityTypes.has(type));
-                                const style = isPriority ? 'style="color: green; font-weight: bold;"' : '';
-                                umlsInfo += `<li ${style}>${link.name} (${link.cui}) [${link.types.join(', ')}]</li>`;
+                                const isPriority = link.types.some(type => priorityTypes.has(type)); // Check if priority
+                                const style = isPriority ? 'style="color: green; font-weight: bold;"' : ''; // Highlight if priority
+                                umlsInfo += `<li ${style}>${link.name} (${link.cui}) [${link.types.join(', ')}]</li>`; // Append list item
                             });
 
+                            // Append a new div with the term and its associated UMLS info
                             content += `
                                 <div>
                                     <strong>${text}</strong>
@@ -234,7 +237,7 @@ document.addEventListener("DOMContentLoaded", () => {
     applyButton.addEventListener("click", applyConditions);
 });
 
-// Matches button click to corresponding tab panel
+// Handles tab switching based on the clicked tab name
 window.openTab = function(evt, tabName) {
     var i, tabcontent, tablinks;
 

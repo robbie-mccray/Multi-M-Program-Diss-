@@ -25,6 +25,7 @@ def get_tab_data():
             matcher = api_service.get_matcher(selected_conditions)
             contraindications = api_service.get_contraindications(selected_conditions)
             
+            # If variable has content use it if not pass "Not text/data available"
             response_data = {
                 "text": text if text else "No text available",
                 "text_extraction": text_extraction if text_extraction else "No data available",
