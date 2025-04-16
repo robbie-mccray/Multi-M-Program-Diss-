@@ -88,9 +88,9 @@ class APIServiceImpl:
     def format_text(self, doc, filter_keywords=None):
         # formats text (aims to reduce bloat in methods) by Extracting and grouping text into section headers and content
         # If keywords are passed, only includes sections matching those keywords
-        formatted_sections = {}
+        formatted_sections = {} # Headers as keys and text as value
         current_header = "General"
-        current_text = []
+        current_text = [] # Text under current header
         include_section = True  # Default to True if no filter_keywords provided
 
         for span in doc.spans.get("layout", []):
@@ -158,7 +158,7 @@ class APIServiceImpl:
             if doc_key in self.parsed_docs:
                 print(f"Filtering for condition: {condition} with keywords")
                 doc = self.parsed_docs[doc_key]
-                extracted = self.format_text(doc, filter_keywords=keywords)
+                extracted = self.format_text(doc, filter_keywords=keywords) # Uses format text while passing keywords
                 print(f"Extracted headers for {condition}: {list(extracted.keys())}\n")
                 result[condition] = extracted
             else:
