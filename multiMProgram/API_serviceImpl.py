@@ -113,7 +113,7 @@ class APIServiceImpl:
 
             elif label in ("text", "list_item"):
                 if not filter_keywords or include_section:
-                    current_text.append(f"• {text}" if label == "list_item" else text)
+                    current_text.append(f"• {text}" if label == "list_item" else text) # formats list items
 
         # Capture last section
         if include_section and current_text:
