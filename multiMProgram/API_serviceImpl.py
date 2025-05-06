@@ -239,6 +239,7 @@ class APIServiceImpl:
                 continue
 
             doc = self.parsed_docs[doc_key]
+            # Build a list of other selected condition names (excluding the current one)
             condition_mentions = [c.lower() for c in selected_conditions if c != condition]
             
             results_for_condition = {}
@@ -253,11 +254,13 @@ class APIServiceImpl:
                 label = span.label_
                 text = span.text.strip()
 
+                # When a new section header is encountered, save the previous section
                 if label == "section_header":
                     if current_header and section_buffer:
                         all_sections.append((current_header, "\n".join(section_buffer)))
                     current_header = text
                     section_buffer = []
+                # Otherwise, collect the text or list item into the current section
                 elif label in ("text", "list_item"):
                     section_buffer.append(text)
 

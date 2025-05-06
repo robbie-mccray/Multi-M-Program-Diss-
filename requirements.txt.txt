@@ -1,6 +1,3 @@
-REQUIREMENTS:
-Probably has to be 3.12.9 python
-visual studio build tools
 pip install flask
 pip install flask_cors
 pip install -U pip setuptools wheel
