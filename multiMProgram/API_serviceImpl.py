@@ -274,6 +274,7 @@ class APIServiceImpl:
                 if any(cond in lower_text for cond in condition_mentions):
                     results_for_condition[header] = section_text
 
+            # If matches were found, store them; otherwise, note that no relevant mentions exist
             matcher_results[condition] = results_for_condition if results_for_condition else {"No relevant mentions found.": ""}
 
         print("Matcher Results:", matcher_results)
