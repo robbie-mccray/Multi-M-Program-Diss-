@@ -10,6 +10,12 @@ api_service = APIServiceImpl()
 def get_tab_data():
     # Entry point for frontend to fetch all condition-related content
     # Collects data for every tab via APIServiceImpl
+    # The model and guideline data load in the background, so check they're ready first
+    if not api_service.ready.is_set():
+        return jsonify({"error": "Server is still loading, please try again shortly."}), 503
+    if api_service.load_error:
+        return jsonify({"error": api_service.load_error}), 500
+
     try:
         data = request.json
         selected_conditions = data.get('conditions', [])

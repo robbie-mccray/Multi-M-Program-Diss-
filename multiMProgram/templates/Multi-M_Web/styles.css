@@ -1,231 +1,468 @@
+/* ---------- Design tokens: change colours/fonts here ---------- */
+:root {
+    --brand: #0b5cad;
+    --brand-dark: #084a8c;
+    --brand-darker: #063a6e;
+    --brand-tint: #e8f1fb;
+
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-muted: #f8fafc;
+    --border: #dde3ea;
+    --text: #1f2933;
+    --muted: #5b6775;
+
+    --high: #b42318;      --high-bg: #fde8e7;
+    --moderate: #8a4b00;  --moderate-bg: #fff1dc;
+    --low: #1e6b3a;       --low-bg: #e3f4e8;
+
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.10);
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 html, body {
     height: 100%;
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
     margin: 0;
-    padding: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: #f5f5f5;
+    background-color: var(--bg);
     width: 100%;
-    box-sizing: border-box;
     overflow-x: hidden;
-    min-height: 100vh; /* Ensures body takes at least full screen height */
+    min-height: 100vh;
 }
 
+/* ---------- Header / footer ---------- */
 header {
-    background-color: #0073e6;
-    color: #fff;
     width: 100%;
-    padding: 0.1em; /* Reduced padding */
-    text-align: center;
-    font-size: 0.5em; /* Slightly reduced font size */
-    line-height: 1.2; /* Compact line height */
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-darker) 100%);
+    color: #fff;
+    padding: 1.25rem 1rem;
 }
 
+.header-inner {
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+header .subtitle {
+    margin: 0.2rem 0 0;
+    opacity: 0.85;
+    font-size: 0.95rem;
+}
+
+footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ---------- Layout ---------- */
 main {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    width: 90%; /* Use flexible width */
+    width: 90%;
     max-width: 1200px;
-    padding: 1em;
-    box-sizing: border-box;
-    flex: 1; /* Fills remaining space between header and footer */
+    padding: 1.5rem 0;
+    flex: 1;
 }
 
 section {
-    background-color: #fff;
-    padding: 1em;
-    margin: 0.5em 0;
-    border-radius: 8px;
+    background-color: var(--surface);
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     width: 100%;
-    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
-    box-sizing: border-box;
 }
 
 h2 {
-    margin-top: 0;
-    font-size: 1.3em;
+    margin: 0 0 0.75rem;
+    font-size: 1.15rem;
 }
 
+h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* ---------- Condition selection ---------- */
 .condition-input {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5em; /* Space between elements */
+    gap: 0.5rem;
 }
 
 .condition-input select {
-    padding: 0.5em;
-    margin-right: 0.5em;
     flex: 1;
-    min-width: 100px; 
-    max-width: 300px;
+    min-width: 180px;
+    max-width: 320px;
+    padding: 0.55rem 0.75rem;
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
 }
 
-.condition-input button {
-    flex: none;
-    margin: 0;
+.condition-input select:focus-visible {
+    outline: 3px solid var(--brand-tint);
+    border-color: var(--brand);
 }
 
 #apply-container {
-    display: flex;
-    justify-content: flex-end;
     margin-left: auto;
 }
 
-/* BUTTON STUFF */
+/* ---------- Buttons ---------- */
 .button {
-    padding: 0.5em 1.5em;
-    border: none;
-    border-radius: 20px;
+    padding: 0.55rem 1.4rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
     cursor: pointer;
-    text-align: center;
-    font-size: 1em;
-    transition: background-color 0.3s ease;
-    background-color: #0073e6;
+    font: inherit;
+    font-weight: 600;
+    background-color: var(--brand);
     color: #fff;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Hover Effect */
 .button:hover {
-    background-color: #005bb5;
+    background-color: var(--brand-dark);
 }
 
-/* Condition tag stuff */
+.button:focus-visible {
+    outline: 3px solid var(--brand-tint);
+    outline-offset: 2px;
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.button-secondary {
+    background: var(--surface);
+    color: var(--brand);
+    border-color: var(--brand);
+}
+
+.button-secondary:hover {
+    background: var(--brand-tint);
+}
+
+/* ---------- Selected condition tags ---------- */
 #selected-conditions {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 1em;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+}
+
+#selected-conditions:empty {
+    display: none;
 }
 
 .condition-tag {
-    padding: 0.3em 0.8em;
-    border: 1px solid #ccc;
-    border-radius: 20px;
-    background-color: #f0f0f0;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 4px;  /* Space between text and "X" */
+    gap: 0.35rem;
+    padding: 0.25rem 0.35rem 0.25rem 0.8rem;
+    border-radius: 999px;
+    background: var(--brand-tint);
+    color: var(--brand-darker);
+    font-weight: 500;
+    font-size: 0.92rem;
+}
+
+.tag-remove {
+    display: inline-grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--brand-darker);
+    font-size: 0.8rem;
     cursor: pointer;
 }
 
-.condition-tag span {
-    color: red;
-    font-weight: bold;
-    cursor: pointer;
-    line-height: 1;
+.tag-remove:hover {
+    background: var(--high-bg);
+    color: var(--high);
 }
 
-/* TAB STYLES */
+.tag-remove:focus-visible {
+    outline: 2px solid var(--brand);
+}
+
+/* ---------- Tabs ---------- */
 .tab {
     display: flex;
-    justify-content: center;
-    background-color: #0073e6;
-    border-top: 1px solid #005bb5;
-    margin-top: 1em;
-    border-radius: 20px;
-    overflow: hidden;
+    gap: 0.25rem;
+    margin-top: 1.5rem;
+    padding: 0.3rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;              /* scrolls instead of cutting tabs off on small screens */
+    scrollbar-width: thin;
 }
 
 .tab button {
-    background-color: inherit;
+    flex: 1 0 auto;
+    padding: 0.65rem 1rem;
     border: none;
-    outline: none;
-    padding: 14px 20px;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
-    transition: 0.3s;
-    font-size: 17px;
-    color: white;
-    margin: 0;
-    font-weight: bold;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .tab button:hover {
-    background-color: #005bb5;
+    background: var(--brand-tint);
+    color: var(--brand-darker);
+}
+
+.tab button:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: -2px;
 }
 
 .tab button.active {
-    background-color: #004080;
-    color: white;
-    display: block;
+    background: var(--brand);
+    color: #fff;
 }
 
 .tabcontent {
     display: none;
-    padding: 1em;
-    margin: 1em 0;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 1rem 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     width: 100%;
-    animation: fadeEffect 0.5s;
+    animation: fadeEffect 0.3s;
 }
 
-/* Fade effect */
 @keyframes fadeEffect {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: none; }
 }
 
-/* TAB CONTENT BOX STYLE */
+.tab-note {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--brand);
+    background: var(--surface-muted);
+    border-radius: 0 8px 8px 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+/* ---------- Result cards ---------- */
 .scrollable-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1em;
-    margin: 1em 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
 }
 
 .condition-box {
-    max-height: 400px;
-    padding: 0.5em;
-    background-color: #e0e0e0;
-    border-radius: 8px;
+    position: relative;
+    max-height: 420px;
     overflow-y: auto;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 0 1rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
 }
 
 .condition-box h4 {
-    margin: 0;
-    padding: 0.5em 0;
-    font-size: 1.1em;
-    color: #333;
+    position: sticky;              /* condition name stays visible while scrolling */
+    top: 0;
+    z-index: 1;
+    margin: 0 -1rem 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1.05rem;
+    color: var(--brand-darker);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.condition-box h5 {
+    margin: 1rem 0 0.25rem;
+    font-size: 0.95rem;
+}
+
+.condition-box p {
+    margin: 0.25rem 0 0.75rem;
 }
 
 @media (max-width: 700px) {
     .scrollable-container {
         grid-template-columns: 1fr;
     }
+    #apply-container {
+        margin-left: 0;
+        width: 100%;
+    }
+    #apply-button {
+        width: 100%;
+    }
 }
 
-/* Chemicals Mentioned */
+/* ---------- Empty / loading / error states ---------- */
+.empty-state,
+.message {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-muted);
+}
+
+.message.error {
+    color: var(--high);
+    border-color: var(--high);
+    background: var(--high-bg);
+}
+
+.loading {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 2rem 1rem;
+    color: var(--muted);
+}
+
+.spinner {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 3px solid var(--brand-tint);
+    border-top-color: var(--brand);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- Chemicals Mentioned ---------- */
 .chemical-entry {
-    margin-bottom: 0.8em;
+    margin-bottom: 0.75rem;
 }
 
 .chemical-entry ul {
-    margin: 0.3em 0 0 1em;
-    padding-left: 1em;
+    margin: 0.25rem 0 0;
+    padding-left: 1.25rem;
 }
 
-.chem-label {
-    color: #555;
-    font-size: 0.9em;
-    margin-left: 0.4em;
+.priority {
+    color: var(--low);
+    font-weight: 600;
 }
 
-footer {
-    background-color: #0073e6;
-    color: white;
-    padding: 0.5em;
-    text-align: center;
-    width: 100%;
-    margin-top: auto;
-    font-size: 0.75em;
-    line-height: 0.5;
+/* ---------- Contraindications ---------- */
+.contra-entry {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.contra-entry:last-child {
+    border-bottom: none;
+}
+
+.contra-entry .contra-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0 0 0.4rem;
+    font-weight: 600;
+}
+
+.contra-entry dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+}
+
+.contra-entry dt {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.contra-entry dd {
+    margin: 0;
+}
+
+.contra-entry dd ul {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.badge-high     { color: var(--high);     background: var(--high-bg); }
+.badge-moderate { color: var(--moderate); background: var(--moderate-bg); }
+.badge-low      { color: var(--low);      background: var(--low-bg); }
+.badge-unknown  { color: var(--muted);    background: var(--surface-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
