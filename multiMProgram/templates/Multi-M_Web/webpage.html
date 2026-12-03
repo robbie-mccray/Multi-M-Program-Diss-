@@ -10,7 +10,10 @@
 
 <body>
     <header>
-        <h1>Decision Support Dashboard</h1>
+        <div class="header-inner">
+            <h1>Decision Support Dashboard</h1>
+            <p class="subtitle">Compare clinical guidelines across multiple conditions</p>
+        </div>
     </header>
 
     <main>
@@ -18,7 +21,7 @@
         <section id="condition-selection">
             <h2>Select Conditions</h2>
             <div class="condition-input">
-                <select id="condition-dropdown">
+                <select id="condition-dropdown" aria-label="Condition">
                     <option value="" disabled selected>Select a condition</option>
                     <option value="Diabetes">Diabetes</option>
                     <option value="Chronic Heart failure">Chronic Heart failure</option>
@@ -27,55 +30,64 @@
                     <option value="Epilepsy">Epilepsy</option>
                     <option value="Schizophrenia">Schizophrenia</option>
                 </select>
-                <button id="add-condition" class="button">Add</button>
+                <button id="add-condition" class="button button-secondary">Add</button>
+                <div id="apply-container">
+                    <button id="apply-button" class="button">Apply</button>
+                </div>
             </div>
-            <div id="selected-conditions"></div>
-            <div id = "apply-container">
-                <button id="apply-button"  class="button">Apply</button>
-            </div>
+            <div id="selected-conditions" aria-live="polite"></div>
         </section>
 
-        <!-- Tab Section --> 
-        <!-- <button class="tablinks" onclick="openTab(event, '')"></button> -->
-        <div class="tab">
-            <button class="tablinks" onclick="openTab(event, 'Text')" id="defaultOpen">Text</button>
-            <button class="tablinks" onclick="openTab(event, 'Text Extraction')">Relevant Text Extraction</button>
-            <button class="tablinks" onclick="openTab(event, 'Chemicals Mentioned')">Chemicals Mentioned</button>
-            <button class="tablinks" onclick="openTab(event, 'Matcher')">Matcher</button>
-            <button class="tablinks" onclick="openTab(event, 'Contraindications')">Contraindications</button>
+        <!-- Tab Section -->
+        <div class="tab" role="tablist">
+            <button class="tablinks" role="tab" onclick="openTab(event, 'Text')" id="defaultOpen">Text</button>
+            <button class="tablinks" role="tab" onclick="openTab(event, 'Text Extraction')">Relevant Text Extraction</button>
+            <button class="tablinks" role="tab" onclick="openTab(event, 'Chemicals Mentioned')">Chemicals Mentioned</button>
+            <button class="tablinks" role="tab" onclick="openTab(event, 'Matcher')">Matcher</button>
+            <button class="tablinks" role="tab" onclick="openTab(event, 'Contraindications')">Contraindications</button>
         </div>
 
         <!-- Tab Content -->
-        <div id="text" class="tabcontent">
-            <h3>Text:</h3>
-            <p>This function gets the text from the guidelines of all the selected conditions and displays them in seperate boxes for the user to read.</p>
-            <div id="text-output" class="scrollable-container"></div>
+        <div id="text" class="tabcontent" role="tabpanel">
+            <h3>Text</h3>
+            <p class="tab-note">This function gets the text from the guidelines of all the selected conditions and displays them in separate boxes for the user to read.</p>
+            <div id="text-output" class="scrollable-container">
+                <p class="empty-state">Add one or more conditions above and press <strong>Apply</strong> to see results.</p>
+            </div>
         </div>
 
-        <div id="text-extraction" class="tabcontent">
-            <h3>Relevant Text Extracted:</h3>
-            <p>This function attempts to use keywords to search guidelines of all selected condtions to find specific text related to the management and treatment of the condition. (Can extract text that isn't relevant or miss text about management or treatment of condition due to not ahving necessary keyword or incorrect PDF parsing)</p>
-            <div id="text-extraction-output" class="scrollable-container"></div>
+        <div id="text-extraction" class="tabcontent" role="tabpanel">
+            <h3>Relevant Text Extracted</h3>
+            <p class="tab-note">This function attempts to use keywords to search guidelines of all selected conditions to find specific text related to the management and treatment of the condition. <em>Can extract text that isn't relevant, or miss text about management or treatment of a condition, due to not having the necessary keyword or incorrect PDF parsing.</em></p>
+            <div id="text-extraction-output" class="scrollable-container">
+                <p class="empty-state">Add one or more conditions above and press <strong>Apply</strong> to see results.</p>
+            </div>
         </div>
 
-        <div id="chemicals-mentioned" class="tabcontent">
-            <h3>Chemicals Mentioned:</h3>
-            <p>This function uses a nlp model called "en_ner_bc5cdr_md" to search the text using Named Entity Recognition (NER) to find chemicals in the text. However, due to the nlp sometimes picking up things that are not chemicals. This function also removes duplicate mentions of found chemicals to aid the user and with the included UMLS semantic type linking it highlights chemicals <span style="color: green; font-weight: bold;">green</span> with semantic types that are most likely to being pharmacologically useful. (Can pick up words or abbreviations that are not chemicals use with care)</p>
-            <div id="chemicals-mentioned-output" class="scrollable-container"></div>
+        <div id="chemicals-mentioned" class="tabcontent" role="tabpanel">
+            <h3>Chemicals Mentioned</h3>
+            <p class="tab-note">This function uses an NLP model called "en_ner_bc5cdr_md" to search the text using Named Entity Recognition (NER) to find chemicals in the text. As the model sometimes picks up things that are not chemicals, duplicate mentions are removed and, using UMLS semantic type linking, chemicals with semantic types most likely to be pharmacologically useful are highlighted in <span class="priority">green</span>. <em>Can pick up words or abbreviations that are not chemicals; use with care.</em></p>
+            <div id="chemicals-mentioned-output" class="scrollable-container">
+                <p class="empty-state">Add one or more conditions above and press <strong>Apply</strong> to see results.</p>
+            </div>
         </div>
 
-        <div id="matcher" class="tabcontent">
-            <h3>Matcher:</h3>
-            <p>This function uses a nlp model called "en_ner_bc5cdr_md" to search the text using Named Entity Recognition (NER) to find diseases and then it goes through the diseases and sees if any other selected conditions are mentioned in other guidelines.</p>
-            <div id="matcher-output" class="scrollable-container"></div>
+        <div id="matcher" class="tabcontent" role="tabpanel">
+            <h3>Matcher</h3>
+            <p class="tab-note">This function uses an NLP model called "en_ner_bc5cdr_md" to search the text using Named Entity Recognition (NER) to find diseases, then checks whether any other selected conditions are mentioned in other guidelines.</p>
+            <div id="matcher-output" class="scrollable-container">
+                <p class="empty-state">Add one or more conditions above and press <strong>Apply</strong> to see results.</p>
+            </div>
         </div>
 
-        <div id="contraindications" class="tabcontent">
-            <h3>Contraindications:</h3>
-            <p>This function uses selected conditions to retrieve stored data on possible contraindications between selected conditions. (May not store all contraindications use with care.)</p>
-            <div id="contraindications-output" class="scrollable-container"></div>
+        <div id="contraindications" class="tabcontent" role="tabpanel">
+            <h3>Contraindications</h3>
+            <p class="tab-note">This function uses the selected conditions to retrieve stored data on possible contraindications between them. <em>May not store all contraindications; use with care.</em></p>
+            <div id="contraindications-output" class="scrollable-container">
+                <p class="empty-state">Add one or more conditions above and press <strong>Apply</strong> to see results.</p>
+            </div>
         </div>
-        
+
     </main>
 
     <footer>

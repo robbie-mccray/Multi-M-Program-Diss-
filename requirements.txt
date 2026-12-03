@@ -1,0 +1,17 @@
+# Python 3.12 is required.
+# Install with:  py -3.12 -m pip install -r requirements.txt
+# On Windows, Microsoft Visual Studio Build Tools may be needed to compile some dependencies.
+
+# Web API
+Flask==3.0.0
+flask-cors==5.0.1
+
+# NLP
+numpy==1.26.4
+spacy==3.7.5
+scispacy==0.5.5
+spacy-layout==0.0.12
+docling==2.26.0
+
+# scispaCy biomedical NER model (chemicals and diseases)
+en_ner_bc5cdr_md @ https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_bc5cdr_md-0.5.4.tar.gz

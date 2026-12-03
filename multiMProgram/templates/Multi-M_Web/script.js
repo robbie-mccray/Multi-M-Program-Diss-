@@ -43,7 +43,10 @@ document.addEventListener("DOMContentLoaded", () => {
             conditionElement.classList.add("condition-tag");
             const conditionText = document.createTextNode(condition + " ");
             conditionElement.appendChild(conditionText);
-            const removeIcon = document.createElement("span");
+            const removeIcon = document.createElement("button");
+            removeIcon.type = "button";
+            removeIcon.className = "tag-remove";
+            removeIcon.setAttribute("aria-label", `Remove ${condition}`);
             removeIcon.innerText = "✕";
             removeIcon.onclick = () => removeCondition(index);
             conditionElement.appendChild(removeIcon);
@@ -66,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Sends selected conditions to the backend and updates all tab content
     const applyConditions = () => {
         if (selectedConditions.length === 0) {
-            const noSelectionMsg = "<p>No conditions selected.</p>";
+            const noSelectionMsg = '<p class="empty-state">No conditions selected. Add one or more conditions above first.</p>';
             textOutput.innerHTML = noSelectionMsg;
             textExtractionOutput.innerHTML = noSelectionMsg;
             chemicalsMentionedOutput.innerHTML = noSelectionMsg;
@@ -76,11 +79,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Display loading message on each tab
-        textOutput.innerHTML = "<p>Loading data...</p>";
-        textExtractionOutput.innerHTML = "<p>Loading data...</p>";
-        chemicalsMentionedOutput.innerHTML = "<p>Loading data...</p>";
-        matcherOutput.innerHTML = "<p>Loading data...</p>";
-        contraindicationsOutput.innerHTML = "<p>Loading data...</p>";
+        const loadingMsg = '<div class="loading"><span class="spinner" aria-hidden="true"></span>Loading data…</div>';
+        textOutput.innerHTML = loadingMsg;
+        textExtractionOutput.innerHTML = loadingMsg;
+        chemicalsMentionedOutput.innerHTML = loadingMsg;
+        matcherOutput.innerHTML = loadingMsg;
+        contraindicationsOutput.innerHTML = loadingMsg;
+
+        // Disable Apply while a request is in progress
+        applyButton.disabled = true;
+        applyButton.textContent = "Loading…";
 
         // Attempts Communication with backend
         fetch(`${BASE_URL}/get_tab_data`, {
@@ -90,9 +98,15 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             body: JSON.stringify({ conditions: selectedConditions })
         })
-        .then(response => {
+        .then(async response => {
             if (!response.ok) {
-                throw new Error(`HTTP error! Status: ${response.status}`);
+                // Show the server's own message if it sent one (e.g. "Server is still loading...")
+                let message = `HTTP error! Status: ${response.status}`;
+                try {
+                    const body = await response.json();
+                    if (body.error) message = body.error;
+                } catch (e) { /* response wasn't JSON - keep the status message */ }
+                throw new Error(message);
             }
             return response.json();
         })
@@ -100,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Populates tab sections like "Text", "Chemicals Mentioned", etc.
         .then(data => {
             if (data.error) {
-                const errorMsg = `<p>Error: ${data.error}</p>`;
+                const errorMsg = `<p class="message error">Error: ${data.error}</p>`;
                 textOutput.innerHTML = errorMsg;
                 textExtractionOutput.innerHTML = errorMsg;
                 chemicalsMentionedOutput.innerHTML = errorMsg;
@@ -161,13 +175,13 @@ document.addEventListener("DOMContentLoaded", () => {
                             // Priority UMLS semantic types are coloured green and umls info is appended
                             umls.forEach(link => {
                                 const isPriority = link.types.some(type => priorityTypes.has(type)); // Check if priority
-                                const style = isPriority ? 'style="color: green; font-weight: bold;"' : ''; // Highlight if priority
-                                umlsInfo += `<li ${style}>${link.name} (${link.cui}) [${link.types.join(', ')}]</li>`; // Append list item
+                                const cls = isPriority ? 'class="priority"' : ''; // Highlight if priority
+                                umlsInfo += `<li ${cls}>${link.name} (${link.cui}) [${link.types.join(', ')}]</li>`; // Append list item
                             });
 
                             // Append a new div with the term and its associated UMLS info
                             content += `
-                                <div>
+                                <div class="chemical-entry">
                                     <strong>${text}</strong>
                                     <ul>${umlsInfo}</ul>
                                 </div>
@@ -219,22 +233,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     if (Array.isArray(entries)) {
                         entries.forEach(entry => {
-                            const severityStyle = {
-                                "high": "color: red; font-weight: bold;",
-                                "moderate": "color: orange; font-weight: bold;",
-                                "low": "color: green; font-weight: bold;"
-                            }[entry.severity.toLowerCase()] || "color: gray;";
+                            // Severity shown as a coloured badge (styled in styles.css)
+                            const severity = entry.severity.toLowerCase();
+                            const badgeClass = ["high", "moderate", "low"].includes(severity) ? severity : "unknown";
 
                             const agentList = entry.agents.map(agent => `<li>${agent}</li>`).join("");
 
                             content += `
-                                <div class="chemical-entry">
-                                    <p><strong>With:</strong> ${entry.with}</p>
-                                    <p><strong>Type:</strong> ${entry.type}</p>
-                                    <p><strong>Severity:</strong> <span style="${severityStyle}">${entry.severity}</span></p>
-                                    <p><strong>Agents:</strong><ul>${agentList}</ul></p>
-                                    <p><strong>Explanation:</strong> ${entry.explanation}</p>
-                                    <hr>
+                                <div class="contra-entry">
+                                    <p class="contra-title">
+                                        <span>With ${entry.with}</span>
+                                        <span class="badge badge-${badgeClass}">${entry.severity}</span>
+                                    </p>
+                                    <dl>
+                                        <dt>Type</dt><dd>${entry.type}</dd>
+                                        <dt>Agents</dt><dd><ul>${agentList}</ul></dd>
+                                        <dt>Explanation</dt><dd>${entry.explanation}</dd>
+                                    </dl>
                                 </div>
                             `;
                         });
@@ -253,12 +268,17 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         })
         .catch(err => {
-            const errorMsg = `<p>Error: Unable to fetch data. ${err.message}</p>`;
+            const errorMsg = `<p class="message error">Error: Unable to fetch data. ${err.message}</p>`;
             textOutput.innerHTML = errorMsg;
             textExtractionOutput.innerHTML = errorMsg;
             chemicalsMentionedOutput.innerHTML = errorMsg;
             matcherOutput.innerHTML = errorMsg;
             contraindicationsOutput.innerHTML = errorMsg;
+        })
+        .finally(() => {
+            // Re-enable Apply once the request has finished
+            applyButton.disabled = false;
+            applyButton.textContent = "Apply";
         });
     };
     
@@ -280,6 +300,7 @@ window.openTab = function(evt, tabName) {
     tablinks = document.getElementsByClassName("tablinks");
     for (i = 0; i < tablinks.length; i++) {
         tablinks[i].className = tablinks[i].className.replace(" active", "");
+        tablinks[i].setAttribute("aria-selected", "false");
     }
 
     // Show the current tab and add an "active" class to the clicked tab
@@ -288,4 +309,5 @@ window.openTab = function(evt, tabName) {
         currentTab.style.display = "block";
     }
     evt.currentTarget.className += " active";
+    evt.currentTarget.setAttribute("aria-selected", "true");
 }
